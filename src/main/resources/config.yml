@@ -1,0 +1,106 @@
+# Apna Host Panel configuration
+# Panel address:  http://<your-server-ip>:<port>
+# IMPORTANT: use an EXTRA port from your host - NOT your Minecraft game port.
+
+web:
+  enabled: true
+  # 0.0.0.0 = reachable from anywhere, 127.0.0.1 = this machine only
+  bind-address: "0.0.0.0"
+  port: 8080
+
+auth:
+  # First admin account, created only when users.yml is empty.
+  # If the password is left as "change-me", a random one is generated and
+  # printed once in the console. After that, manage accounts in the Users tab.
+  username: "admin"
+  password: "change-me"
+  session-minutes: 60
+  max-attempts-per-minute: 5
+
+# Roles assigned to users. "*" = everything.
+# Permissions: view, console, command, players, kick, actions, files, backups, plugins, users
+roles:
+  admin: ["*"]
+  moderator: [view, console, command, players, kick]
+  viewer: [view, console, players]
+  file-manager: [view, files]
+  backup-manager: [view, backups]
+
+appearance:
+  title: "Apna Host Panel"
+  # Leave empty to use each theme's own colours, or set any CSS colour to force one
+  accent-color: ""
+  # Default theme (each user can switch in the panel):
+  # aurora | midnight | ocean | forest | sunset | neon | rose | gold | hacker | glass | dark | light
+  theme: "aurora"
+  refresh-ms: 2000
+
+# Global on/off switches (a role can only use a feature that is enabled here)
+features:
+  console: true
+  send-commands: true
+  player-list: true
+  kick-ban: true
+  server-actions: true     # save world + restart buttons
+  file-manager: true
+  user-management: true
+  backups: true
+  plugin-installer: true
+
+# Protection: the panel refuses to delete, rename, move or overwrite this
+# plugin's jar and its data folder, and hides users.yml / gdrive.yml.
+# (It cannot stop someone who deletes files through your host's own file manager.)
+protection:
+  protect-plugin: true
+
+files:
+  max-archive-mb: 2048
+  max-extract-mb: 2048
+  max-entries: 100000
+  max-upload-mb: 1024
+  max-edit-kb: 1024
+
+backup:
+  folder: "backups"
+  # Top-level server folders/files that are NOT backed up
+  exclude: [backups, logs, cache, libraries, versions, crash-reports, .paper-remapped]
+  max-size-mb: 20480
+  # How many automatic/manual backups to keep on this server (0 = unlimited)
+  keep-local: 5
+  auto:
+    enabled: false
+    interval-hours: 24
+    upload-to-drive: false
+
+# Google Drive backups. See the Backups tab for setup steps.
+google-drive:
+  client-id: ""
+  client-secret: ""
+  folder-name: "ApnaHostPanel Backups"
+  # How many backups to keep in Drive (0 = unlimited)
+  keep-remote: 10
+
+plugins:
+  # Plugins can only be downloaded from these hosts
+  allowed-download-hosts:
+    - "cdn.modrinth.com"
+    - "github.com"
+    - "objects.githubusercontent.com"
+    - "hangarcdn.papermc.io"
+    - "cdn.spigotmc.org"
+
+# What the "Restart" button runs (Spigot's /restart uses restart-script in spigot.yml)
+restart:
+  command: "restart"
+  delay-seconds: 10
+
+# Commands that can never be sent from the panel (first word, no slash).
+# "stop" is blocked on purpose: the panel only offers Restart.
+blocked-commands:
+  - "op"
+  - "deop"
+  - "panel"
+  - "stop"
+  - "plugman"
+  - "reload"
+  - "rl"
